@@ -61,18 +61,10 @@ light:
     name: "LED"
     pin: 35
 
-## Neopixel SK6812
-  - platform: neopixelbus 
-    type: GRB
-    variant: sk6812
+## SK6812
+  - platform: esp32_rmt_led_strip
+    channel_colors: GRB
+    chipset: SK6812
     pin: GPIO33
     num_leds: 60
     name: "NeoPixel Light"
-
-## Fastled SK6812
-  # - platform: fastled_clockless
-  #   chipset: SK6812
-  #   pin: GPIO33
-  #   num_leds: 60
-  #   rgb_order: GRB
-  #   name: "NeoPixel Light"
