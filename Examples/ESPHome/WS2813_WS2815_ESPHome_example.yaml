@@ -61,18 +61,27 @@ light:
     name: "LED"
     pin: 35
 
-## Neopixel WS2813/WS2815
-  - platform: neopixelbus 
-    type: GRB
-    variant: ws2813
+## Fastled WS2813/WS2815
+  - platform: fastled_clockless
+    chipset: WS2813
     pin: GPIO33
     num_leds: 60
+    rgb_order: GRB
     name: "NeoPixel Light"
 
-## Fastled WS2813/WS2815
-  # - platform: fastled_clockless
-  #   chipset: WS2813
+## RMT WS2813/WS2815
+  # - platform: esp32_rmt_led_strip
+  #   channel_colors: GRB
   #   pin: GPIO33
   #   num_leds: 60
-  #   rgb_order: GRB
   #   name: "NeoPixel Light"
+  #   default_transition_length: 0s
+  #   use_dma: true
+  #   rmt_symbols: 1536
+  #   max_refresh_rate: 16ms
+  #   use_psram: false
+  #   bit0_high: 300ns
+  #   bit0_low: 950ns
+  #   bit1_high: 700ns
+  #   bit1_low: 700ns
+  #   reset_low: 350us
