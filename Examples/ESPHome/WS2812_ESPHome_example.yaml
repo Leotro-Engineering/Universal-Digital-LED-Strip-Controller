@@ -61,18 +61,10 @@ light:
     name: "LED"
     pin: 35
 
-## Neopixel WS2812
-  - platform: neopixelbus 
-    type: GRB
-    variant: ws2812
+## WS2812
+  - platform: esp32_rmt_led_strip
+    channel_colors: GRB
+    chipset: WS2812
     pin: GPIO33
     num_leds: 60
     name: "NeoPixel Light"
-
-## Fastled WS2812
-  # - platform: fastled_clockless
-  #   chipset: WS2812
-  #   pin: GPIO33
-  #   num_leds: 60
-  #   rgb_order: GRB
-  #   name: "NeoPixel Light"
