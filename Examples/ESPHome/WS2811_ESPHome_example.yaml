@@ -61,18 +61,10 @@ light:
     name: "LED"
     pin: 35
 
-## Neopixel WS2811
-  - platform: neopixelbus 
-    type: BRG
-    variant: ws2811
+## WS2811
+  - platform: esp32_rmt_led_strip
+    channel_colors: BRG
+    chipset: WS2811
     pin: GPIO33
     num_leds: 60
     name: "NeoPixel Light"
-
-## Fastled WS2811
-  # - platform: fastled_clockless
-  #   chipset: WS2811
-  #   pin: GPIO33
-  #   num_leds: 60
-  #   rgb_order: BRG
-  #   name: "NeoPixel Light"
