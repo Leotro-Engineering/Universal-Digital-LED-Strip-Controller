@@ -1,10 +1,6 @@
 esphome:
   name: digital-led-strip-controller
   friendly_name: Universal Digital LED Strip Controller
-  on_boot:
-    priority: 600
-    then:
-      - output.turn_off: backup
 
 esp32:
   board: dfrobot_firebeetle2_esp32s3 # Same Flash and PSRAM
@@ -50,16 +46,16 @@ sensor:
     filters:
       - multiply: 4.03
 
+spi:
+  mosi_pin: GPIO33
+  clk_pin: GPIO34
+
 light:
   - platform: status_led
     name: "LED"
     pin: 35
-
-## Fastled NS107S/APA102
-  - platform: fastled_spi
-    chipset: APA102
-    data_pin: GPIO33
-    clock_pin: GPIO34
+  
+## NS107S/APA102
+  - platform: spi_led_strip
     num_leds: 60
-    rgb_order: BGR
     name: "NeoPixel Light"
